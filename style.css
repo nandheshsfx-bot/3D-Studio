@@ -1,0 +1,346 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b16;
+    color: white;
+}
+
+/* Navigation */
+.navbar {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111122;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #8b5cf6;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #8b5cf6;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #8b5cf6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6d3edb;
+}
+
+.nav-btn {
+    padding: 11px 20px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 520px;
+    padding: 70px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #8b5cf6;
+}
+
+.hero-content p {
+    color: #b8b8c9;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.upload-btn {
+    background: transparent;
+    border: 1px solid #8b5cf6;
+}
+
+/* 3D Model Area */
+#canvas-container {
+    width: 48%;
+    height: 350px;
+    background: #15152a;
+    border: 1px solid #29294a;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Features */
+.features {
+    padding: 70px 7%;
+    text-align: center;
+    background: #111122;
+}
+
+.features h2,
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #a78bfa;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    width: 280px;
+    padding: 30px 22px;
+    background: #1b1b32;
+    border: 1px solid #30304d;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    color: #a78bfa;
+}
+
+.feature-card p {
+    color: #b8b8c9;
+    line-height: 1.6;
+}
+
+/* About */
+.about {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: #b8b8c9;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    padding: 22px;
+    text-align: center;
+    background: #111122;
+    color: #aaa;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    #canvas-container {
+        width: 100%;
+    }
+}
+
+/* 3D Workspace Design */
+
+.workspace {
+    padding: 60px 7%;
+    background: #0b0b16;
+    text-align: center;
+}
+
+.workspace h2 {
+    font-size: 34px;
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.workspace > p {
+    color: #b8b8c9;
+    margin-bottom: 30px;
+}
+
+.workspace-container {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.tools-panel {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 25px;
+    background: #1b1b32;
+    border: 1px solid #30304d;
+    border-radius: 14px;
+}
+
+.tools-panel h3 {
+    color: #a78bfa;
+    margin-bottom: 18px;
+    margin-top: 10px;
+}
+
+.tools-panel button {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.tools-panel label {
+    display: block;
+    color: white;
+    margin-bottom: 10px;
+}
+
+#object-color {
+    width: 100%;
+    height: 42px;
+    margin-bottom: 18px;
+    cursor: pointer;
+}
+
+#editor-container {
+    flex: 1;
+    min-height: 400px;
+    background: #15152a;
+    border: 1px solid #30304d;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Workspace Mobile Design */
+
+@media (max-width: 768px) {
+    .workspace-container {
+        flex-direction: column;
+    }
+
+    .tools-panel {
+        width: 100%;
+    }
+
+    #editor-container {
+        min-height: 300px;
+        width: 100%;
+    }
+}
+
+#editor-container {
+    position: relative;
+    overflow: hidden;
+}
+
+#reference-image {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+    border: 2px solid #8b5cf6;
+    border-radius: 10px;
+    background: white;
+    padding: 5px;
+    z-index: 10;
+    pointer-events: none;
+}
+.editor-status {
+    background: #25253d;
+    color: white;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #8b5cf6;
+    font-weight: bold;
+}
+
+#object-count {
+    color: #a78bfa;
+    font-size: 18px;
+}
+.tools-panel button {
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.tools-panel button:hover {
+    background: #8b5cf6;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.35);
+}
+
+.tools-panel button:active {
+    transform: scale(0.96);
+}

@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Studio | Design Your World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">3D STUDIO</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="nav-btn" onclick="startDesigning()">
+            Get Started
+        </button>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>
+                Bring Your Ideas
+                <span>Into 3D World.</span>
+            </h1>
+
+            <p>
+                Create, design and customize your own 3D objects
+                with our interactive 3D designing platform.
+            </p>
+
+            <div class="hero-buttons">
+                <button onclick="startDesigning()">
+                    Start Designing
+                </button>
+
+                <button class="upload-btn" onclick="uploadImage()">
+                    Upload Image
+                </button>
+            </div>
+        </div>
+
+        <!-- 3D Model Display Area -->
+        <div id="canvas-container"></div>
+
+    </section>
+
+<!-- 3D Designing Workspace -->
+<section class="workspace" id="workspace">
+
+    <h2>3D Design Workspace</h2> 
+
+    <p>Create and customize your own 3D objects</p>
+
+    <div class="workspace-container">
+
+        <div class="tools-panel">
+            
+            <h3>Add Objects</h3>
+
+            <button onclick="addObject('cube')">Add Cube</button>
+            <button onclick="addObject('sphere')">Add Sphere</button>
+            <button onclick="addObject('cylinder')">Add Cylinder</button>
+            <button onclick="addObject('cone')">Add Cone</button>
+
+            <h3>Customize</h3>
+
+            <label>Object Color</label>
+            <input type="color" id="object-color" value="#8b5cf6"
+                   onchange="changeColor(this.value)">
+
+<h3>Transform Objects</h3>
+
+<button onclick="moveObject('left')">Move Left</button>
+<button onclick="moveObject('right')">Move Right</button>
+<button onclick="moveObject('up')">Move Up</button>
+<button onclick="moveObject('down')">Move Down</button>
+
+<h3>Rotation Controls</h3>
+
+<button onclick="rotateObjectX()">Rotate X +</button>
+<button onclick="rotateObjectY()">Rotate Y +</button>
+<button onclick="rotateObjectZ()">Rotate Z +</button>
+
+<button onclick="resetRotation()">Reset Rotation</button>
+
+<h3>Object Size</h3>
+
+<button onclick="scaleObject(1.2)">Increase Size +</button>
+<button onclick="scaleObject(0.8)">Decrease Size -</button>
+
+<h3>Duplicate</h3>
+
+<button onclick="duplicateObject()">Duplicate Object</button>
+<h3>Editor Tools</h3>
+<div class="editor-status">
+    Selected: <span id="selected-name">None</span>
+</div>
+<div class="editor-status">
+    Objects: <span id="object-count">0</span>
+</div>
+
+<button onclick="resetView()">Reset View</button>
+<button onclick="clearAllObjects()">Clear All</button>
+<button onclick="showHelp()">Help</button>
+<h3>Project Options</h3>
+
+<button onclick="saveProject()">Save Project</button>
+
+<button onclick="loadProject()">Load Project</button>
+
+<input
+    type="file"
+    id="project-file"
+    accept=".json,application/json"
+    style="display: none;"
+    onchange="handleProjectFile(event)"
+>
+
+<button onclick="exportModel()">Export 3D Model</button>
+
+
+
+          <button onclick="deleteObject()">Delete Object</button>
+
+        </div>
+
+        <div id="editor-container"></div>
+
+    </div>
+
+</section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <h2>Our Features</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Create 3D Objects</h3>
+                <p>
+                    Create objects like cubes, spheres,
+                    cylinders and more.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Upload Designs</h3>
+                <p>
+                    Upload reference images and existing
+                    3D model files.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Customize Models</h3>
+                <p>
+                    Change object colors, size, rotation
+                    and position.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About 3D Studio</h2>
+
+        <p>
+            3D Studio is a web-based platform that allows
+            users to create, customize and explore 3D objects
+            directly through a web browser.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 3D Studio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Image Upload -->
+    <input
+        type="file"
+        id="image-upload"
+        accept="image/*"
+        hidden
+    >
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
